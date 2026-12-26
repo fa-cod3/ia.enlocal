@@ -14,7 +14,9 @@
 <style>
 @font-face{font-family:Fredoka;src:url(fredoka.woff2) format("woff2");font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}
-html{background:#f4f9ff}
+html{background:#f4f9ff;overflow-x:hidden}
+/* recorta lo que cruza la pantalla: en iPhone ensanchaba la página */
+.cel{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 body{margin:0;min-height:100vh;min-height:100svh;position:relative;overflow-x:hidden;color:#fff;
  background:linear-gradient(#081730 0,#12305a 55%,#2b5482 100%);font:18px/1.45 Fredoka,system-ui,sans-serif}
 .lights{position:absolute;top:0;left:50%;height:120px;z-index:1}
@@ -72,11 +74,13 @@ a.b small{font-size:14px}
 </style>
 </head>
 <body>
+<div class="cel" aria-hidden="true">
 <svg class="lights" aria-hidden="true" id="lights"></svg>
 <svg class="land" aria-hidden="true" id="land"></svg>
 <canvas id="snow" aria-hidden="true"></canvas>
 <svg id="tren" viewBox="0 0 760 130" aria-hidden="true"></svg>
 <svg id="santa" viewBox="0 0 440 174" aria-hidden="true"></svg>
+</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bow" viewBox="0 0 58 34">
 <path d="M27 17 17 33l8-1 5-13 5 13 8 1-10-16z" fill="#e9a93c"/>
 <path d="M29 17C20 0 4 0 4 11s15 12 25 6zM29 17C38 0 54 0 54 11s-15 12-25 6z" fill="#ffd27a"/>
@@ -182,7 +186,7 @@ const put=(ls,cx,cy,mw,max,n)=>{x.font='500 100px Fredoka';const fs=M.min(max,mw
 x.font=`500 ${fs}px Fredoka`;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';ls.forEach((l,i)=>x.fillText(l,w/2,fs*.25+lh*(i+.5)));
 const d=x.getImageData(0,0,w,hh).data,st=M.max(2.3,fs/23);for(let j=st/2;j<hh;j+=st)for(let i=st/2;i<w;i+=st)if(d[((j|0)*w+(i|0))*4+3]>170)L.push({n,x:cx-w/2+i+(M.random()-.5)*st*.5,y:cy-hh/2+j+(M.random()-.5)*st*.5,r:st*(.62+M.random()*.42),p:M.random()*6.3,e:M.random(),b:-1,sx:0,sy:0})};
 if(big){const m=W/2-270;put(['Bones','festes'],20+m/2,455,m,104,-1);put(['Merry','Christmas'],W-20-m/2,455,m,104,-1)}
-else{put(['Bones festes'],W/2,K*13.8,M.min(W-44,K*50),K*8,0);put(['Merry Christmas'],W/2,K*13.8,M.min(W-36,K*54),K*8,1)}};
+else{put(['Bones festes','Merry Christmas'],W/2,K*12.6,M.min(W-32,K*54),K*6.3,-1)}};
 const escriu=()=>{const F=18.2;for(const o of L){if(still){if(W<900)continue;o.b=0}
 else if(o.n>=0&&o.n!==N%2){o.b=-1;continue}
 if(C<o.b-1||C<.1)o.b=-1;if(o.b<0){if(S&&S.x+S.w*.12>o.x&&C<13){o.b=C+o.e*.35;o.sx=S.x+S.w*(.05+o.e*.25);o.sy=S.y+S.h*.8}else if(!S&&C>12)o.b=C-2;else continue}
