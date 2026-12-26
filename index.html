@@ -5,33 +5,94 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ia.enlocal · Inteligencia artificial en tu propio equipo</title>
 <meta name="description" content="Página oficial de @ia.enlocal: vídeos y guías en español sobre inteligencia artificial que funciona en tu propio ordenador o móvil.">
+<meta name="theme-color" content="#0b1f3a">
 <link rel="canonical" href="https://fa-cod3.github.io/ia.enlocal/">
 <meta property="og:title" content="ia.enlocal">
 <meta property="og:description" content="Vídeos y guías sobre IA en tu propio equipo.">
 <meta property="og:image" content="https://fa-cod3.github.io/ia.enlocal/perfil.jpg">
 <link rel="icon" href="perfil.jpg">
 <style>
+@font-face{font-family:Fredoka;src:url(fredoka.woff2) format("woff2");font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 20px;background:#17110d;color:#fff4ea;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{width:100%;max-width:440px;text-align:center}
-img{width:132px;height:132px;border-radius:50%;border:3px solid #ff8a2b}
-h1{margin:16px 0 8px;font-size:34px}
-p{margin:0 0 28px;color:#dcc8b8}
-a.b{display:block;padding:16px;margin:12px 0;border-radius:12px;background:#ff8a2b;color:#17110d;font-weight:700;text-decoration:none}
-a.b:hover{background:#ffa75c}
-a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-footer{margin-top:28px;font-size:15px}
-footer a{color:#dcc8b8}
+body{margin:0;min-height:100vh;min-height:100svh;position:relative;overflow-x:hidden;color:#fff;
+ background:linear-gradient(#081730 0,#12305a 55%,#2b5482 100%);font:18px/1.45 Fredoka,system-ui,sans-serif}
+.lights{position:absolute;top:0;left:50%;width:1600px;margin-left:-800px;height:120px;z-index:1}
+.bulb{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.4}}
+.land{position:absolute;bottom:0;left:50%;width:1600px;margin-left:-800px;height:300px}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;width:100%;max-width:460px;margin:auto;padding:104px 22px 250px;text-align:center}
+.photo{position:relative;width:236px;height:236px;margin:auto}
+.photo img{position:absolute;inset:38px;width:160px;height:160px;border-radius:50%}
+.photo svg{position:absolute;inset:0;width:100%;height:100%}
+h1{margin:10px 0 4px;font-size:50px;line-height:1.1;font-weight:700}
+p{margin:0 auto 26px;max-width:380px;color:#dbe8f7;text-wrap:balance}
+a.b{position:relative;display:flex;align-items:center;gap:14px;min-height:66px;margin:20px 0;padding:12px 20px 12px 78px;border-radius:14px;
+ color:#fff;font-size:20px;font-weight:600;text-align:left;text-decoration:none;box-shadow:0 8px 20px #04102680;transition:transform .18s}
+a.b:hover{transform:translateY(-3px)}
+a.b small{display:block;font-size:15px;font-weight:400}
+.r{background:#b3202c}.g{background:#17683f}
+/* lazo de regalo */
+a.b::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:14px;background:#ffd27a}
+a.b svg{position:absolute;left:10px;top:-15px;width:58px;height:34px}
+a:focus-visible{outline:3px solid #ffd27a;outline-offset:4px;border-radius:14px}
+.xmas{margin:26px 0 8px;font-size:22px;font-weight:600;color:#ffd27a}
+.priv{font-size:15px;color:#dbe8f7}
+@media(prefers-reduced-motion:reduce){.bulb{animation:none}a.b{transition:none}}
 </style>
 </head>
 <body>
+<svg class="lights" viewBox="0 0 1600 120" aria-hidden="true" id="lights"></svg>
+<svg class="land" viewBox="0 0 1600 300" aria-hidden="true" id="land"></svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bow" viewBox="0 0 58 34">
+<path d="M27 17 17 33l8-1 5-13 5 13 8 1-10-16z" fill="#e9a93c"/>
+<path d="M29 17C20 0 4 0 4 11s15 12 25 6zM29 17C38 0 54 0 54 11s-15 12-25 6z" fill="#ffd27a"/>
+<path d="M27 15C19 7 11 6 11 11s8 7 16 4zM31 15c8-8 16-9 16-4s-8 7-16 4z" fill="#e9a93c"/>
+<circle cx="29" cy="16" r="5.5" fill="#fff0c9"/></symbol></svg>
 <main>
-<img src="perfil.jpg" alt="Foto de perfil de ia.enlocal" width="132" height="132">
+<div class="photo"><img src="perfil.jpg" alt="Foto de perfil de ia.enlocal" width="160" height="160"><svg viewBox="0 0 236 236" id="wreath" aria-hidden="true"></svg></div>
 <h1>ia.enlocal</h1>
 <p>Vídeos y guías en español sobre inteligencia artificial que funciona en tu propio ordenador o móvil.</p>
-<a class="b" rel="me" href="https://www.instagram.com/ia.enlocal/">Instagram · @ia.enlocal</a>
-<a class="b" rel="me" href="https://www.youtube.com/@ia.enlocal">YouTube · @ia.enlocal</a>
-<footer><a href="https://fa-cod3.github.io/privacitat-ia-enlocal/">Política de privacidad</a></footer>
+<a class="b r" rel="me" href="https://www.instagram.com/ia.enlocal/"><svg><use href="#bow"/></svg><span>Instagram<small>@ia.enlocal</small></span></a>
+<a class="b g" rel="me" href="https://www.youtube.com/@ia.enlocal"><svg><use href="#bow"/></svg><span>YouTube<small>@ia.enlocal</small></span></a>
+<div class="xmas">¡Felices fiestas!</div>
+<a class="priv" href="https://fa-cod3.github.io/privacitat-ia-enlocal/">Política de privacidad</a>
 </main>
+<script>
+let s=7;const R=()=>(s=s*16807%2147483647)/2147483647,$=i=>document.getElementById(i);
+// guirnalda de luces
+{const C=['#ff5a4f','#ffd27a','#4fd08a','#6cc4ff','#ff8a2b'];let h='',n=0;
+for(let x=0;x<1600;x+=200){h+=`<path d="M${x} 8Q${x+100} 92 ${x+200} 8" fill="none" stroke="#06101f" stroke-width="3"/>`;
+for(const t of[.1,.3,.5,.7,.9]){const px=x+200*t,py=8+168*t*(1-t),c=C[n%5];
+h+=`<g class="bulb" style="animation-delay:${-(n++%7)*.37}s"><circle cx="${px}" cy="${py+15}" r="20" fill="${c}" opacity=".2"/><path d="M${px-6} ${py+8}q-5 11 6 20q11-9 6-20z" fill="${c}"/></g><rect x="${px-4.5}" y="${py}" width="9" height="9" rx="2" fill="#06101f"/>`}}
+$('lights').innerHTML=h}
+// corona alrededor de la foto
+{let h='';const G=['#0f5132','#17683f','#22854f','#2f9e60'];
+for(let k=0;k<4;k++)for(let i=0;i<54;i++){const a=i/54*360+R()*7,r=84+k*6+R()*4;
+h+=`<path transform="rotate(${a} 118 118) translate(118 ${118-r}) rotate(${55+R()*50*(k%2?1:-1)-(k%2?0:60)})" d="M0 0Q6-12 0-25Q-6-12 0 0" fill="${G[(k+(R()*2|0))%4]}"/>`}
+for(let i=0;i<11;i++){const a=(i*32.7+24)*Math.PI/180;if(Math.abs(Math.sin(a/2))>.96)continue;const x=118+96*Math.sin(a),y=118-96*Math.cos(a),c=['#d92f3a','#ffd27a','#ff8a2b'][i%3];
+h+=`<circle cx="${x}" cy="${y}" r="7.5" fill="${c}"/><circle cx="${x-2.5}" cy="${y-2.5}" r="2" fill="#fff" opacity=".8"/>`}
+h+=`<g transform="translate(118 212)"><path d="M-5 0-22 24l13-2 9-18 9 18 13 2L5 0z" fill="#a51c28"/><path d="M0 0C-16-26-44-22-40-3S-14 12 0 0C16-26 44-22 40-3S14 12 0 0" fill="#d92f3a"/><path d="M-5-1C-16-14-30-13-28-4S-13 4-5-1M5-1C16-14 30-13 28-4S13 4 5-1" fill="#a51c28"/><circle r="8" fill="#f2525b"/></g>`;
+$('wreath').innerHTML=h}
+// bosque nevado y regalos
+{const tree=(x,y,z,c)=>{let t=`<g transform="translate(${x} ${y}) scale(${z})"><rect x="-6" y="-12" width="12" height="16" fill="#4a3022"/>`;
+for(const[a,w,b]of[[-78,46,-10],[-108,37,-48],[-134,27,-84]])t+=`<path d="M0 ${a}L${w} ${b}Q0 ${b+13} ${-w} ${b}Z" fill="${c}"/><path d="M0 ${a}L${w*.45} ${a+(b-a)*.45}Q${w*.2} ${a+(b-a)*.38} 0 ${a+(b-a)*.52}Q${-w*.2} ${a+(b-a)*.38} ${-w*.45} ${a+(b-a)*.45}Z" fill="#f4f9ff"/>`;return t+'</g>'};
+const gift=(x,y,w,h,c,l)=>`<rect x="${x}" y="${y-h}" width="${w}" height="${h}" rx="4" fill="${c}"/><rect x="${x+w/2-5}" y="${y-h}" width="10" height="${h}" fill="${l}"/><rect x="${x-4}" y="${y-h-5}" width="${w+8}" height="13" rx="3" fill="${c}"/><rect x="${x+w/2-5}" y="${y-h-5}" width="10" height="13" fill="${l}"/><use href="#bow" x="${x+w/2-22}" y="${y-h-26}" width="44" height="26"/>`;
+let h='<path d="M0 150Q250 80 520 140T1050 125T1600 140V300H0Z" fill="#7fa6cc"/>';
+for(let x=20;x<1600;x+=62+R()*40)h+=tree(x,150+R()*14,.55+R()*.25,'#1d4d55');
+h+='<path d="M0 205Q300 140 640 195T1200 190T1600 195V300H0Z" fill="#c3d9ee"/>';
+for(const[x,y,z]of[[90,215,1.25],[270,200,.95],[440,215,1.15],[618,225,1],[985,228,1.05],[1150,218,1.2],[1330,212,.95],[1500,222,1.25]])h+=tree(x,y,z,'#17683f');
+h+='<path d="M0 245Q400 195 800 238T1600 235V300H0Z" fill="#f4f9ff"/>';
+h+=gift(740,262,58,44,'#b3202c','#ffd27a')+gift(812,266,44,58,'#ff8a2b','#fff0c9')+gift(868,264,50,34,'#17683f','#ffd27a');
+$('land').innerHTML=h}
+// nieve
+{const c=$('snow'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,f=[];
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=document.body.scrollHeight;W=document.body.clientWidth;H=document.body.clientHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
+f=Array.from({length:Math.min(150,W*H/6500|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,p:Math.random()*6.3}));if(still)draw(0)};
+const draw=dt=>{g.clearRect(0,0,W,H);g.fillStyle='#ffffffc4';for(const o of f){o.y+=dt*(14+o.r*15);o.p+=dt;if(o.y>H+5){o.y=-5;o.x=Math.random()*W}g.beginPath();g.arc(o.x+Math.sin(o.p)*9,o.y,o.r,0,7);g.fill()}};
+size();let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;size()}});
+if(!still){let l=0;requestAnimationFrame(function t(n){draw(Math.min(.05,(n-l)/1000));l=n;requestAnimationFrame(t)})}}
+</script>
 </body>
 </html>
